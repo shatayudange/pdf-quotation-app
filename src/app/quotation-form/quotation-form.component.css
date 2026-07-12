@@ -1,0 +1,117 @@
+.quotation-form-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #333;
+}
+
+h1 {
+  color: #8fa6cc;
+  font-size: 22px;
+  margin-bottom: 24px;
+}
+
+h2 {
+  font-size: 16px;
+  margin: 24px 0 12px;
+  color: #555;
+}
+
+.field-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.field input,
+.field select {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.item-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 12px;
+  background: #f8f9fb;
+  border-radius: 8px;
+}
+
+.item-row .service { flex: 2; }
+.item-row .description { flex: 2; }
+.item-row .qty { flex: 0 0 80px; }
+.item-row .price { flex: 0 0 110px; }
+.item-row .amount { flex: 0 0 110px; }
+
+.amount-display {
+  padding: 8px 10px;
+  font-weight: 600;
+  color: #444;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: #c0392b;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.remove-btn:disabled {
+  color: #ccc;
+  cursor: not-allowed;
+}
+
+.add-btn {
+  background: #eef1f7;
+  border: 1px dashed #8fa6cc;
+  color: #5b7bb0;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.total-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  font-size: 16px;
+  margin-bottom: 24px;
+  color: #4a5f8c;
+}
+
+.download-btn {
+  background: #8fa6cc;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.download-btn:hover {
+  background: #7690bd;
+}

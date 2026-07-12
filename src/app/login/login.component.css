@@ -1,0 +1,73 @@
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef1f7;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.login-card {
+  background: white;
+  padding: 40px 36px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 340px;
+}
+
+h1 {
+  color: #8fa6cc;
+  font-size: 22px;
+  margin: 0 0 4px;
+  text-align: center;
+}
+
+.subtitle {
+  color: #888;
+  font-size: 13px;
+  text-align: center;
+  margin: 0 0 28px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.field input {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.error {
+  color: #c0392b;
+  font-size: 13px;
+  margin: -6px 0 12px;
+}
+
+button {
+  width: 100%;
+  background: #8fa6cc;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+button:hover {
+  background: #7690bd;
+}

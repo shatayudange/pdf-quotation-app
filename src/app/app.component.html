@@ -1,0 +1,12 @@
+<ng-container *ngIf="authService.isAuthenticated(); else loginTpl">
+  <div class="top-bar">
+    <button class="logout-btn" (click)="logout()">Log out</button>
+  </div>
+  <app-quotation-form></app-quotation-form>
+</ng-container>
+
+<ng-template #loginTpl>
+  <app-login></app-login>
+</ng-template>
+
+<router-outlet></router-outlet>

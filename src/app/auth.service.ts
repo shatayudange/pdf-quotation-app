@@ -4,7 +4,7 @@ import { Injectable, signal } from '@angular/core';
 // Credentials live in the compiled JS and can be read by anyone
 // who opens browser dev tools. Use only to keep casual visitors out,
 // never for protecting sensitive data.
-const VALID_USERNAME = 'TejuShemdi';
+const VALID_USERNAME = 'Stark';
 const VALID_PASSWORD = 'ShatayuTheGreatest';
 
 const SESSION_KEY = 'quotationAppAuthed';

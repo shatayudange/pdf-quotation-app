@@ -63,13 +63,21 @@ export class QuotationService {
         { text: 'Taxes', style: 'tableHeader', alignment: 'right' },
         { text: 'Amount', style: 'tableHeader', alignment: 'right' }
       ],
-      ...values.items.map((item) => ([
-        { text: `[${item.code}] ${item.description}`, style: 'tableCell' },
-        { text: `${item.quantity.toFixed(2)} Units`, style: 'tableCell', alignment: 'right' },
-        { text: item.unitPrice.toFixed(2), style: 'tableCell', alignment: 'right' },
-        { text: item.taxes ?? '', style: 'tableCell', alignment: 'right' },
-        { text: `\u20B9 ${(item.quantity * item.unitPrice).toFixed(2)}`, style: 'tableCell', alignment: 'right' }
-      ]))
+      ...values.items.map((item) => {
+        const quantity = Number(item.quantity || 0);
+        const unitPrice = Number(item.unitPrice || 0);
+        const descriptionText = item.description?.trim() ? item.description : '—';
+        const codeText = item.code?.trim();
+        const displayDescription = codeText ? `[${codeText}] ${descriptionText}` : descriptionText;
+
+        return [
+          { text: displayDescription, style: 'tableCell' },
+          { text: `${quantity.toFixed(2)} Units`, style: 'tableCell', alignment: 'right' },
+          { text: unitPrice.toFixed(2), style: 'tableCell', alignment: 'right' },
+          { text: item.taxes ?? '', style: 'tableCell', alignment: 'right' },
+          { text: `₹ ${(quantity * unitPrice).toFixed(2)}`, style: 'tableCell', alignment: 'right' }
+        ];
+      })
     ];
 
     const docDefinition: TDocumentDefinitions = {

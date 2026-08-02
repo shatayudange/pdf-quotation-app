@@ -34,10 +34,10 @@ export class QuotationFormComponent {
 
   createItemGroup(): FormGroup {
     return this.fb.group({
-      code: ['', Validators.required],
-      description: ['', Validators.required],
-      quantity: [1, [Validators.required, Validators.min(0.01)]],
-      unitPrice: [0, [Validators.required, Validators.min(0)]],
+      code: [''],
+      description: [''],
+      quantity: [1, [Validators.min(0.01)]],
+      unitPrice: [0, [Validators.min(0)]],
       taxes: ['']
     });
   }
@@ -52,11 +52,19 @@ export class QuotationFormComponent {
     }
   }
 
-  // When a user picks a service from the dropdown, prefill description + default price
+  // When a user picks a service from the dropdown, prefill description + default price.
+  // Selecting the empty option clears the prefilled values so the user can enter their own.
   onServiceSelected(index: number, code: string): void {
+    const group = this.items.at(index) as FormGroup;
+
+    if (!code) {
+      group.patchValue({ description: '', unitPrice: 0 });
+      return;
+    }
+
     const service = this.serviceCatalog.find(s => s.code === code);
     if (!service) return;
-    const group = this.items.at(index) as FormGroup;
+
     group.patchValue({
       description: service.label,
       unitPrice: service.defaultUnitPrice
@@ -81,8 +89,14 @@ export class QuotationFormComponent {
   isGenerating = false;
 
   async downloadQuotation(): Promise<void> {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
+    const basicFields = ['quotationNo', 'clientName', 'quotationDate', 'expirationDate'] as const;
+    const hasBasicFields = basicFields.every((field) => {
+      const control = this.form.get(field);
+      return !!control?.value?.toString().trim();
+    });
+
+    if (!hasBasicFields) {
+      basicFields.forEach((field) => this.form.get(field)?.markAsTouched());
       return;
     }
 

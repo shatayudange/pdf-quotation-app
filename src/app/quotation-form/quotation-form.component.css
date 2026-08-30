@@ -30,6 +30,14 @@ h2 {
   flex: 1;
 }
 
+.field.title-field {
+  flex: 0 0 100px;
+}
+
+.field.full-width {
+  flex: 1;
+}
+
 .field label {
   font-size: 12px;
   font-weight: 600;
@@ -45,6 +53,10 @@ h2 {
   font-size: 14px;
 }
 
+.custom-service-input {
+  margin-top: 8px;
+}
+
 .item-row {
   display: flex;
   align-items: flex-end;
@@ -56,16 +68,9 @@ h2 {
 }
 
 .item-row .service { flex: 2; }
-.item-row .description { flex: 2; }
-.item-row .qty { flex: 0 0 80px; }
-.item-row .price { flex: 0 0 110px; }
-.item-row .amount { flex: 0 0 110px; }
-
-.amount-display {
-  padding: 8px 10px;
-  font-weight: 600;
-  color: #444;
-}
+.item-row .qty { flex: 0 0 90px; }
+.item-row .details { flex: 2; }
+.item-row .amount { flex: 0 0 130px; }
 
 .remove-btn {
   background: none;
@@ -110,8 +115,14 @@ h2 {
   font-size: 15px;
   cursor: pointer;
   width: 100%;
+  margin-top: 12px;
 }
 
 .download-btn:hover {
   background: #7690bd;
+}
+
+.download-btn:disabled {
+  background: #b7c4dc;
+  cursor: not-allowed;
 }

@@ -5,23 +5,35 @@
 
     <div class="field-row">
       <div class="field">
-        <label for="quotationNo">Quotation #</label>
-        <input id="quotationNo" type="text" formControlName="quotationNo" placeholder="e.g. 101">
+        <label for="serialNo">Serial No</label>
+        <input id="serialNo" type="text" formControlName="serialNo" placeholder="e.g. 078">
       </div>
       <div class="field">
-        <label for="clientName">Client Name</label>
-        <input id="clientName" type="text" formControlName="clientName" placeholder="e.g. Rohan &amp; Priya">
+        <label for="quotationDate">Date</label>
+        <input id="quotationDate" type="date" formControlName="quotationDate">
       </div>
     </div>
 
     <div class="field-row">
       <div class="field">
-        <label for="quotationDate">Quotation Date</label>
-        <input id="quotationDate" type="date" formControlName="quotationDate">
+        <label for="reference">Reference</label>
+        <input id="reference" type="text" formControlName="reference" placeholder="e.g. Wedding Photography">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field title-field">
+        <label for="clientTitle">Title</label>
+        <select id="clientTitle" formControlName="clientTitle">
+          <option value="Mr.">Mr.</option>
+          <option value="Mrs.">Mrs.</option>
+          <option value="Ms.">Ms.</option>
+          <option value="Dr.">Dr.</option>
+        </select>
       </div>
       <div class="field">
-        <label for="expirationDate">Expiration Date</label>
-        <input id="expirationDate" type="date" formControlName="expirationDate">
+        <label for="clientName">Client Name</label>
+        <input id="clientName" type="text" formControlName="clientName" placeholder="e.g. Abhishek Kumar">
       </div>
     </div>
 
@@ -33,34 +45,28 @@
           <label>Service</label>
           <select formControlName="code" (change)="onServiceSelected(i, $any($event.target).value)">
             <option value="">Custom / Enter manually</option>
-            <option *ngFor="let s of serviceCatalog" [value]="s.code">{{ s.code }} — {{ s.label }}</option>
+            <option *ngFor="let s of serviceCatalog" [value]="s.code">{{ s.label }}</option>
           </select>
 
-          <input *ngIf="!item.get('code')?.value" type="text" 
-            formControlName="customServiceName" 
+          <input *ngIf="!item.get('code')?.value" type="text"
+            formControlName="description"
             placeholder="Enter custom service name"
             class="custom-service-input">
-
-        </div>
-
-        <div class="field description">
-          <label>Description</label>
-          <input type="text" formControlName="description">
         </div>
 
         <div class="field qty">
-          <label>Qty</label>
-          <input type="number" step="0.01" formControlName="quantity">
+          <label>Quantity</label>
+          <input type="number" step="1" formControlName="quantity">
         </div>
 
-        <div class="field price">
-          <label>Unit Price (₹)</label>
-          <input type="number" step="0.01" formControlName="unitPrice">
+        <div class="field details">
+          <label>Details</label>
+          <input type="text" formControlName="details" placeholder="e.g. Extra - not added in final quote">
         </div>
 
         <div class="field amount">
-          <label>Amount</label>
-          <div class="amount-display">₹ {{ rowAmount(i).toFixed(2) }}</div>
+          <label>Total (₹)</label>
+          <input type="number" step="1" formControlName="amount">
         </div>
 
         <button type="button" class="remove-btn" (click)="removeItem(i)" [disabled]="items.length === 1">✕</button>
@@ -71,7 +77,14 @@
 
     <div class="total-row">
       <span>Total:</span>
-      <strong>₹ {{ untaxedTotal.toFixed(2) }}</strong>
+      <strong>₹ {{ grandTotal.toLocaleString('en-IN') }}/-</strong>
+    </div>
+
+    <div class="field-row">
+      <div class="field full-width">
+        <label for="teamSizeLine">Team Size Line</label>
+        <input id="teamSizeLine" type="text" formControlName="teamSizeLine">
+      </div>
     </div>
 
     <button type="submit" class="download-btn" [disabled]="isGenerating">

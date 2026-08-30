@@ -15,15 +15,18 @@ export class QuotationFormComponent {
   serviceCatalog: ServiceOption[] = SERVICE_CATALOG;
 
   form: FormGroup;
+  isGenerating = false;
 
   constructor(private fb: FormBuilder, private quotationService: QuotationService) {
     const today = new Date().toISOString().substring(0, 10);
 
     this.form = this.fb.group({
-      quotationNo: ['', Validators.required],
-      clientName: ['', Validators.required],
+      serialNo: ['', Validators.required],
       quotationDate: [today, Validators.required],
-      expirationDate: ['', Validators.required],
+      reference: ['Wedding Photography', Validators.required],
+      clientTitle: ['Mr.', Validators.required],
+      clientName: ['', Validators.required],
+      teamSizeLine: ['Team Size 7: Traditional Photographer 1, Traditional Videographer 1, Candid Photographer 2, Cinematographer 1, Editor 1, Assistant 1'],
       items: this.fb.array([this.createItemGroup()])
     });
   }
@@ -36,9 +39,9 @@ export class QuotationFormComponent {
     return this.fb.group({
       code: [''],
       description: [''],
-      quantity: [1, [Validators.min(0.01)]],
-      unitPrice: [0, [Validators.min(0)]],
-      taxes: ['']
+      quantity: [1, [Validators.min(0)]],
+      details: [''],
+      amount: [0, [Validators.min(0)]]
     });
   }
 
@@ -52,13 +55,13 @@ export class QuotationFormComponent {
     }
   }
 
-  // When a user picks a service from the dropdown, prefill description + default price.
-  // Selecting the empty option clears the prefilled values so the user can enter their own.
+  // When a user picks a service from the dropdown, prefill the description.
+  // Selecting the empty option clears it so the user can enter their own.
   onServiceSelected(index: number, code: string): void {
     const group = this.items.at(index) as FormGroup;
 
     if (!code) {
-      group.patchValue({ description: '', unitPrice: 0 });
+      group.patchValue({ description: '' });
       return;
     }
 
@@ -66,37 +69,25 @@ export class QuotationFormComponent {
     if (!service) return;
 
     group.patchValue({
-      description: service.label,
-      unitPrice: service.defaultUnitPrice
+      description: service.label
     });
   }
 
-  rowAmount(index: number): number {
-    const group = this.items.at(index) as FormGroup;
-    const qty = Number(group.get('quantity')?.value) || 0;
-    const price = Number(group.get('unitPrice')?.value) || 0;
-    return qty * price;
-  }
-
-  get untaxedTotal(): number {
+  get grandTotal(): number {
     return this.items.controls.reduce((sum, group) => {
-      const qty = Number(group.get('quantity')?.value) || 0;
-      const price = Number(group.get('unitPrice')?.value) || 0;
-      return sum + qty * price;
+      return sum + (Number(group.get('amount')?.value) || 0);
     }, 0);
   }
 
-  isGenerating = false;
-
   async downloadQuotation(): Promise<void> {
-    const basicFields = ['quotationNo', 'clientName', 'quotationDate', 'expirationDate'] as const;
-    const hasBasicFields = basicFields.every((field) => {
+    const requiredFields = ['serialNo', 'quotationDate', 'reference', 'clientTitle', 'clientName'] as const;
+    const hasRequiredFields = requiredFields.every((field) => {
       const control = this.form.get(field);
       return !!control?.value?.toString().trim();
     });
 
-    if (!hasBasicFields) {
-      basicFields.forEach((field) => this.form.get(field)?.markAsTouched());
+    if (!hasRequiredFields) {
+      requiredFields.forEach((field) => this.form.get(field)?.markAsTouched());
       return;
     }
 
@@ -105,16 +96,18 @@ export class QuotationFormComponent {
 
     try {
       await this.quotationService.generateQuotation({
-        quotationNo: raw.quotationNo,
-        clientName: raw.clientName,
+        serialNo: raw.serialNo,
         quotationDate: raw.quotationDate,
-        expirationDate: raw.expirationDate,
+        reference: raw.reference,
+        clientTitle: raw.clientTitle,
+        clientName: raw.clientName,
+        teamSizeLine: raw.teamSizeLine,
         items: raw.items.map((i: any) => ({
           code: i.code,
           description: i.description,
-          quantity: Number(i.quantity),
-          unitPrice: Number(i.unitPrice),
-          taxes: i.taxes
+          quantity: Number(i.quantity) || 0,
+          details: i.details,
+          amount: Number(i.amount) || 0
         }))
       });
     } finally {

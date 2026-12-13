@@ -1,8 +1,50 @@
 <ng-container *ngIf="authService.isAuthenticated(); else loginTpl">
-  <div class="top-bar">
-    <button class="logout-btn" (click)="logout()">Log out</button>
+
+  <header class="navbar">
+    <button type="button" class="brand" (click)="setMode('home')">Quotation App 2.0</button>
+
+    <nav class="mode-tabs" aria-label="Quotation mode">
+      <button type="button" class="tab" [class.active]="mode() === 'standard'" (click)="setMode('standard')">
+        Standard Form
+      </button>
+      <button type="button" class="tab" [class.active]="mode() === 'quick'" (click)="setMode('quick')">
+        Quick Text Input
+      </button>
+    </nav>
+
+    <button type="button" class="logout-btn" (click)="logout()">Log out</button>
+  </header>
+
+  <!-- Right after login: choose how to create the quotation -->
+  <section class="mode-select" *ngIf="mode() === 'home'">
+    <h1>Create a quotation</h1>
+    <p class="subtitle">Choose how you'd like to build it. You can switch any time from the top bar.</p>
+
+    <div class="cards">
+      <button type="button" class="card" (click)="setMode('standard')">
+        <span class="card-badge">Option 1</span>
+        <span class="card-title">Standard Form</span>
+        <span class="card-text">Dropdown template: pick services, set quantity, details and amount for each row.</span>
+        <span class="card-cta">Open &rarr;</span>
+      </button>
+
+      <button type="button" class="card" (click)="setMode('quick')">
+        <span class="card-badge">Option 2</span>
+        <span class="card-title">Quick Text Input</span>
+        <span class="card-text">Type or paste services line by line plus a total, and generate the PDF in one tap.</span>
+        <span class="card-cta">Open &rarr;</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Both builders stay alive and are only hidden, so switching modes doesn't wipe what you typed -->
+  <div [hidden]="mode() !== 'standard'">
+    <app-quotation-form></app-quotation-form>
   </div>
-  <app-quotation-form></app-quotation-form>
+  <div [hidden]="mode() !== 'quick'">
+    <app-quick-quotation></app-quick-quotation>
+  </div>
+
 </ng-container>
 
 <ng-template #loginTpl>

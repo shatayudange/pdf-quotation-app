@@ -1,0 +1,14 @@
+<fieldset class="options" [formGroup]="group">
+  <legend>Include in PDF</legend>
+  <p class="hint">Untick a block to leave it out of the PDF.</p>
+
+  <div class="option-grid">
+    <label class="option" *ngFor="let opt of options">
+      <input type="checkbox" [formControlName]="opt.key">
+      <span class="option-text">
+        <span class="option-label">{{ opt.label }}</span>
+        <span class="option-hint">{{ opt.hint }}</span>
+      </span>
+    </label>
+  </div>
+</fieldset>

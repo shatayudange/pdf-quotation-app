@@ -87,6 +87,8 @@
       </div>
     </div>
 
+    <app-template-options [group]="sectionsGroup"></app-template-options>
+
     <button type="submit" class="download-btn" [disabled]="isGenerating">
       {{ isGenerating ? 'Generating…' : 'Download Quotation (PDF)' }}
     </button>

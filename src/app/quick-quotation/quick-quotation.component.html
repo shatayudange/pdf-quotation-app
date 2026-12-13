@@ -1,0 +1,78 @@
+<div class="quick-wrapper">
+  <h1>Quick Text Input</h1>
+  <p class="hint">
+    Type one service per line as <code>Service name quantity</code>, then finish with
+    <code>Total amount</code>.
+  </p>
+
+  <form [formGroup]="form" (ngSubmit)="generate()">
+
+    <div class="field-row">
+      <div class="field">
+        <label for="q-serialNo">Serial No <span class="optional">(optional)</span></label>
+        <input id="q-serialNo" type="text" formControlName="serialNo" placeholder="e.g. 078">
+      </div>
+      <div class="field">
+        <label for="q-date">Date</label>
+        <input id="q-date" type="date" formControlName="quotationDate">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="q-reference">Reference <span class="optional">(optional)</span></label>
+        <input id="q-reference" type="text" formControlName="reference" placeholder="e.g. Wedding Photography">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field title-field">
+        <label for="q-title">Title</label>
+        <select id="q-title" formControlName="clientTitle">
+          <option value="Mr.">Mr.</option>
+          <option value="Mrs.">Mrs.</option>
+          <option value="Ms.">Ms.</option>
+          <option value="Dr.">Dr.</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="q-clientName">Client Name <span class="optional">(optional)</span></label>
+        <input id="q-clientName" type="text" formControlName="clientName" placeholder="e.g. Abhishek Kumar">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="q-team">Team Size Line <span class="optional">(optional)</span></label>
+        <input id="q-team" type="text" formControlName="teamSizeLine">
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="label-row">
+        <label for="quickText">Services &amp; total</label>
+        <button type="button" class="link-btn" (click)="resetTemplate()">Reset to default</button>
+      </div>
+      <textarea
+        id="quickText"
+        rows="12"
+        formControlName="quickText"
+        spellcheck="false"
+        autocapitalize="off"
+        autocorrect="off"></textarea>
+    </div>
+
+    <app-template-options [group]="sectionsGroup"></app-template-options>
+
+    <div class="error-box" *ngIf="errors.length > 0" role="alert">
+      <strong>Please fix the following:</strong>
+      <ul>
+        <li *ngFor="let e of errors">{{ e }}</li>
+      </ul>
+    </div>
+
+    <button type="submit" class="download-btn" [disabled]="isGenerating">
+      {{ isGenerating ? 'Generating…' : 'Generate & Download PDF' }}
+    </button>
+  </form>
+</div>

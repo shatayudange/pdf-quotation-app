@@ -1,0 +1,138 @@
+.quick-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #333;
+}
+
+h1 {
+  color: #8fa6cc;
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+.hint {
+  color: #666;
+  font-size: 14px;
+  margin: 0 0 24px;
+}
+
+code {
+  background: #eef1f7;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.field-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.field.title-field {
+  flex: 0 0 100px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.optional {
+  font-weight: 400;
+  color: #999;
+}
+
+/* 16px stops iOS Safari from zooming the page when a field is focused */
+.field input,
+.field select,
+.field textarea {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.field textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: #5b7bb0;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.error-box {
+  background: #fdf0ef;
+  border: 1px solid #e6b3ae;
+  color: #a1362b;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 16px 0 0;
+  font-size: 14px;
+}
+
+.error-box ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+
+.download-btn {
+  background: #8fa6cc;
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.download-btn:hover {
+  background: #7690bd;
+}
+
+.download-btn:disabled {
+  background: #b7c4dc;
+  cursor: not-allowed;
+}
+
+@media (max-width: 560px) {
+  .quick-wrapper {
+    padding: 20px 16px;
+  }
+  .field-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .field.title-field {
+    flex: 1;
+  }
+}

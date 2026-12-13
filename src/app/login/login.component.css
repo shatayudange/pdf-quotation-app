@@ -5,6 +5,8 @@
   justify-content: center;
   background: #eef1f7;
   font-family: 'Segoe UI', Arial, sans-serif;
+  padding: 16px;
+  box-sizing: border-box;
 }
 
 .login-card {
@@ -43,11 +45,12 @@ h1 {
   margin-bottom: 6px;
 }
 
+/* 16px stops iOS Safari from zooming when a field is focused */
 .field input {
   padding: 10px 12px;
   border: 1px solid #ccc;
   border-radius: 6px;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .error {

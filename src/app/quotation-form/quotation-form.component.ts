@@ -3,11 +3,13 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, FormArray, Validators, ReactiveFormsModule } from '@angular/forms';
 import { QuotationService } from '../quotation.service';
 import { SERVICE_CATALOG, ServiceOption } from '../services.data';
+import { createSectionsGroup } from '../quotation-sections';
+import { TemplateOptionsComponent } from '../template-options/template-options.component';
 
 @Component({
   selector: 'app-quotation-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, TemplateOptionsComponent],
   templateUrl: './quotation-form.component.html',
   styleUrl: './quotation-form.component.css'
 })
@@ -27,8 +29,13 @@ export class QuotationFormComponent {
       clientTitle: ['Mr.', Validators.required],
       clientName: ['', Validators.required],
       teamSizeLine: ['Team Size 7: Traditional Photographer 1, Traditional Videographer 1, Candid Photographer 2, Cinematographer 1, Editor 1, Assistant 1'],
+      sections: createSectionsGroup(this.fb),
       items: this.fb.array([this.createItemGroup()])
     });
+  }
+
+  get sectionsGroup(): FormGroup {
+    return this.form.get('sections') as FormGroup;
   }
 
   get items(): FormArray {
@@ -102,6 +109,7 @@ export class QuotationFormComponent {
         clientTitle: raw.clientTitle,
         clientName: raw.clientName,
         teamSizeLine: raw.teamSizeLine,
+        sections: raw.sections,
         items: raw.items.map((i: any) => ({
           code: i.code,
           description: i.description,
